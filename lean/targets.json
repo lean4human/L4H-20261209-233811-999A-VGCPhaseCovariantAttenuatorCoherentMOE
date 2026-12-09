@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-233811-999A-VGCPhaseCovariantAttenuatorCoherentMOE",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every transmissivity $\\eta\\in[0,1]$ and every probability distribution $p$ on the nonnegative integers, does there exist a coherent state $\\lvert\\alpha\\rangle$ with $\\alpha\\in\\mathbb C$ such that, for every input density operator $\\rho$,\n$$\nS\\bigl(\\mathcal M_{\\eta,p}(\\lvert\\alpha\\rangle\\langle\\alpha\\rvert)\\bigr)\n\\le S\\bigl(\\mathcal M_{\\eta,p}(\\rho)\\bigr)?\n$$",
+          "title": "Van Herstraeten–Guha–Cerf Conjecture 2 on coherent inputs for phase-covariant attenuators",
+          "value": "The conjecture asks whether phase covariance guarantees coherent-state optimality for output entropy. An answer determines whether the vacuum-output entropy can universally replace the minimum in the paper’s capacity bound for phase-covariant attenuators."
+        },
+        "zh": {
+          "statement": "对每个透射率 $\\eta\\in[0,1]$ 和每个非负整数上的概率分布 $p$，是否存在振幅为 $\\alpha\\in\\mathbb C$ 的相干态 $\\lvert\\alpha\\rangle$，使下式对每个输入密度算符 $\\rho$ 成立？\n$$\nS\\bigl(\\mathcal M_{\\eta,p}(\\lvert\\alpha\\rangle\\langle\\alpha\\rvert)\\bigr)\n\\le S\\bigl(\\mathcal M_{\\eta,p}(\\rho)\\bigr).\n$$",
+          "title": "Van Herstraeten–Guha–Cerf 猜想 2：相位协变衰减器的相干态最优性",
+          "value": "该猜想询问相位协变性是否足以保证相干态使输出熵最小。其答案决定了论文对相位协变衰减器给出的容量上界中，能否普遍用真空输入的输出熵代入最小输出熵。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zacharie Van Herstraeten",
+          "Saikat Guha",
+          "Nicolas J. Cerf"
+        ],
+        "locator": "Section IV.B, Conjecture 2, PDF p. 12. See p. 11 for the Fock-diagonal environment and the mixture of Fock attenuators.",
+        "path": "README.md",
+        "prior_credit": "Zacharie Van Herstraeten, Saikat Guha and Nicolas J. Cerf proposed Conjecture 2 and supported it with numerical minimization. TrureTuring later formalized a refutation using a balanced attenuator with a mixture of the one- and five-photon environment states. The one-photon input has lower output entropy than every coherent input.",
+        "revision": "d257cc01ba1e8f5f5ee3985eb9ebf3d992a74295",
+        "sha256": "e24a68855c16c0990a7a62d622d6dae6259df9ad7c50dcc29607dfd99c2283db"
+      },
+      "state": "preparing",
+      "target_digest": "bb9f997b04bb49a85c045a29386b5ecec10d50faea4bc2369768691b74b19f1a"
+    }
+  }
 }
