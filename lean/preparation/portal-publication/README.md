@@ -31,3 +31,21 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \lvert\alpha\rangle=e^{-|\alpha|^2/2}\sum_{n=0}^{\infty}\frac{\alpha^n}{\sqrt{n!}}\lvert n\rangle.
     $$
     Here $S$ is the von Neumann entropy, with $0\log 0=0$ and $+\infty$ allowed. The comparison ranges over all input density operators, including those with infinite support.
+
+## Source attribution
+
+Authors: Zacharie Van Herstraeten, Saikat Guha, Nicolas J. Cerf
+
+Location: Section IV.B, Conjecture 2, PDF p. 12. See p. 11 for the Fock-diagonal environment and the mixture of Fock attenuators.
+
+Zacharie Van Herstraeten, Saikat Guha and Nicolas J. Cerf proposed Conjecture 2 and supported it with numerical minimization. TrureTuring later formalized a refutation using a balanced attenuator with a mixture of the one- and five-photon environment states. The one-photon input has lower output entropy than every coherent input.
+
+Previous manuscript commit: `d257cc01ba1e8f5f5ee3985eb9ebf3d992a74295`
+
+## 中文题面
+
+对每个透射率 $\eta\in[0,1]$ 和每个非负整数上的概率分布 $p$，是否存在振幅为 $\alpha\in\mathbb C$ 的相干态 $\lvert\alpha\rangle$，使下式对每个输入密度算符 $\rho$ 成立？
+$$
+S\bigl(\mathcal M_{\eta,p}(\lvert\alpha\rangle\langle\alpha\rvert)\bigr)
+\le S\bigl(\mathcal M_{\eta,p}(\rho)\bigr).
+$$

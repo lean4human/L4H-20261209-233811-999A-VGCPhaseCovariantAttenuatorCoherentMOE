@@ -2,8 +2,8 @@ import Mathlib
 
 open scoped BigOperators InnerProductSpace ENNReal NNReal ComplexOrder
 
-abbrev VGCPhaseAttenuator.FockSpace := lp (fun _ : ℕ => ℂ) 2
-abbrev VGCPhaseAttenuator.TwoModeSpace := lp (fun _ : ℕ => VGCPhaseAttenuator.FockSpace) 2
+noncomputable abbrev VGCPhaseAttenuator.FockSpace := lp (fun _ : ℕ => ℂ) 2
+noncomputable abbrev VGCPhaseAttenuator.TwoModeSpace := lp (fun _ : ℕ => VGCPhaseAttenuator.FockSpace) 2
 abbrev VGCPhaseAttenuator.Operator :=
   VGCPhaseAttenuator.FockSpace →L[ℂ] VGCPhaseAttenuator.FockSpace
 
@@ -87,6 +87,13 @@ noncomputable def VGCPhaseAttenuator.output
   letI : IsometricContinuousFunctionalCalculus ℝ
       ((lp (fun _ : ℕ => ℂ) 2) →L[ℂ] (lp (fun _ : ℕ => ℂ) 2)) IsSelfAdjoint :=
     IsSelfAdjoint.instIsometricContinuousFunctionalCalculus
+  -- Use the restriction of the complex scalar action required by the real CFC.
+  letI : Module ℝ VGCPhaseAttenuator.Operator :=
+    Module.complexToReal VGCPhaseAttenuator.Operator
+  letI := IsScalarTower.complexToReal
+    (M := VGCPhaseAttenuator.Operator) (E := VGCPhaseAttenuator.Operator)
+  letI := SMulCommClass.complexToReal
+    (M := VGCPhaseAttenuator.Operator) (E := VGCPhaseAttenuator.Operator)
   letI : NonUnitalIsometricContinuousFunctionalCalculus ℝ
       ((lp (fun _ : ℕ => ℂ) 2) →L[ℂ] (lp (fun _ : ℕ => ℂ) 2)) IsSelfAdjoint :=
     IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus
