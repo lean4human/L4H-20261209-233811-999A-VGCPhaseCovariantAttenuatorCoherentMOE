@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The closed interval includes η = 0 for the environment replacement channel and η = 1 for the identity channel.",
+      "clause": "transmissivity",
+      "conclusion": "At each allowed transmissivity the target still asks for coherent input attainment of the output entropy minimum.",
+      "definitions": "The closed real interval Set.Icc 0 1 expresses the transmittance condition of the paper, which identifies η as the squared transmitted amplitude.",
+      "dependencies": "The target uses the real closed interval and the Fock action with transmitted and reflected amplitudes given by real square roots.",
+      "hypotheses": "The domain evidence is precisely membership in Set.Icc 0 1, as prescribed by Eq. (20) on PDF page 5.",
+      "nonvacuity": "The balanced transmissivity η = 1/2 satisfies the interval hypothesis and serves as a concrete member of the domain.",
+      "quantifiers": "The outer binder ranges over each real transmissivity in the closed unit interval, before the environment and coherent amplitude are chosen.",
+      "scope_and_credit": "The transmissivity range comes from Van Herstraeten, Guha and Cerf, arXiv:2312.15623v2, Eq. (20) and Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A positive rank-one projector is included, and singular density operators and operators with infinite support are included as well.",
+      "clause": "density-domain",
+      "conclusion": "The entropy inequality compares the output of the proposed coherent input with every density input admitted by this predicate.",
+      "definitions": "The single-mode space is the complex square-summable sequence space. The vectors lp.single 2 n 1 are its Fock basis. A positive operator whose diagonal in this complete basis sums to one is trace class with trace one.",
+      "dependencies": "The basis characterization of the trace of a positive operator supplies the identification of IsDensity with the physical density operators.",
+      "hypotheses": "Density inputs require positivity and HasSum of the real diagonal to one. These conditions allow mixed states, arbitrary rank, and arbitrary photon-number support.",
+      "nonvacuity": "The projector onto the normalized Fock vacuum is positive and its Fock diagonal sums to one.",
+      "quantifiers": "The comparator ranges over every continuous linear operator on the full Fock space that satisfies the positive trace-one density predicate.",
+      "scope_and_credit": "The paper uses pure inputs in Eq. (40). Concavity of the channel output entropy and a countable spectral ensemble extend any coherent lower bound to all density operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights and arbitrary mixtures of point masses are allowed, and the countably supported geometric thermal distribution is also covered.",
+      "clause": "diagonal-environment",
+      "conclusion": "The coherent amplitude can be chosen for each such sequence separately, and that sequence governs both outputs in the comparison.",
+      "definitions": "The n-th sequence entry is exactly the coefficient of the projector onto the n-th Fock vector in the diagonal environment on PDF page 11.",
+      "dependencies": "The weighted column expansion uses the square roots of these same probabilities. Taking each resulting self outer product recovers its original probability weight.",
+      "hypotheses": "Pointwise nonnegativity and HasSum p 1 together express the nonnegative normalized weights of a density operator diagonal in the Fock basis.",
+      "nonvacuity": "A point mass at the vacuum is a normalized environment. The pinned refutation separately uses a mixture with occupations one and five.",
+      "quantifiers": "Each real sequence indexed by natural occupations is covered whenever it meets the probability predicate, including both point masses and infinite mixtures.",
+      "scope_and_credit": "PDF page 11 derives the mixture of Fock attenuator channels and page 12 poses the general conjecture, with the thermal case credited to reference [6].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The characterization covers η = 0 and η = 1 with the same occupation formula. Switching the rotation sign by environment parity preserves the diagonal preparation and the surviving marginal.",
+      "clause": "beam-splitter",
+      "conclusion": "This predicate fixes the channel unitary used on both sides. Uniqueness on the dense span of the basis identifies the universal binder with the physical beam splitter.",
+      "definitions": "The two-mode space is indexed externally by the environment occupation. The binomial expansion uses transmitted amplitude √η and reflected amplitude √(1 − η) on every pair of normalized number vectors.",
+      "dependencies": "Existence uses the completed-space beam splitter, while uniqueness uses density of finite Fock combinations and continuity of the isometries.",
+      "hypotheses": "The candidate is a surjective linear isometry and agrees with the specified expansion on every occupation pair, which determines the operator on the completed space.",
+      "nonvacuity": "The pinned upstream beamSplitter satisfies the predicate for every η in the interval, by beamUnitary_fock and η + (1 − η) = 1.",
+      "quantifiers": "For fixed η the target tests every complex linear isometric equivalence satisfying the specified Fock action, with the same coherent amplitude for all of them.",
+      "scope_and_credit": "Eq. (20) and Fig. 2 specify the physical beam splitter. The normalized occupation action used for the citation is at the fixed TrureTuring revision.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero environment weights contribute zero. Square summability of the output columns yields a norm-summable rank-one family even when the input or environment has infinite support.",
+      "clause": "partial-trace-output",
+      "conclusion": "The sum of self outer products is the system marginal in Eq. (20). The positive square-root columns recover the input density and the outer environment coordinate performs Tr₂.",
+      "definitions": "The vector indexed by (n,m,l) is the l-th environment-output component of the splitter applied to the m-th column of the positive input square root tensored with the n-th Fock vector and weighted by √p_n.",
+      "dependencies": "The column norm squares sum to one by input trace normalization, unitarity, Parseval in the discarded coordinate and normalization of the environment.",
+      "hypotheses": "The physical interpretation applies to normalized nonnegative weights, positive trace-one inputs, and the specified unitary on the complete two-mode space.",
+      "nonvacuity": "For a vacuum input and vacuum environment the expansion has unit trace and gives the vacuum state as the system output.",
+      "quantifiers": "The same physical output operator is formed for each admissible splitter, probability sequence, and input, including the coherent projector.",
+      "scope_and_credit": "The physical channel is Eq. (20) on PDF page 5 with the Fock-diagonal specialization on page 11. The countable square-root column formula is the Lean representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The choice α = 0 gives the vacuum, while any finite complex amplitude defines a vector on the completed space through the exponential series.",
+      "clause": "coherent-input",
+      "conclusion": "The left output takes the coherent rank-one projector as input, with the same channel that is applied to the other density operator.",
+      "definitions": "coherentCoeff uses the coefficient exp(−|α|²/2) αⁿ/√(n!) on the n-th Fock vector. coherentOperator is the self outer product of this vector.",
+      "dependencies": "The Fock expansion supplies the standard coherent vector. Eq. (44) gives unitary displacement covariance and hence identical output entropy for each coherent amplitude.",
+      "hypotheses": "The amplitude ranges over all complex numbers. The exponential series gives squared norm one, so the self outer product is a density input.",
+      "nonvacuity": "The vacuum amplitude is a concrete allowed choice. Every amplitude gives a normalized coherent vector by the computation in Target.lean.",
+      "quantifiers": "One complex amplitude may be chosen for each η and environment, before quantifying over input density operators.",
+      "scope_and_credit": "The term coherent states is from Conjecture 2. The displayed standard Fock expansion fixes its normalization and agrees with the pinned citation model.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at probability zero is zero. The nonnegative series in ℝ≥0∞ permits positive infinity, including when all basis entropies are infinite.",
+      "clause": "extended-entropy",
+      "conclusion": "In the target S is the extended von Neumann entropy used on each physical output. The basis infimum gives the same value as the eigenvalue series.",
+      "definitions": "A spectral basis attains the spectral entropy. In any other basis the diagonal is a doubly stochastic average of the eigenvalues. Jensen for −x log x and Parseval bound the diagonal entropy below by the spectral entropy, including infinite values.",
+      "dependencies": "The spectral theorem for positive trace-class operators, Parseval, concavity of −x log x, and exchange of nonnegative sums justify the semantic correspondence.",
+      "hypotheses": "The positivity and trace normalization of the physical output put its spectrum and each diagonal in the probability domain [0,1].",
+      "nonvacuity": "A pure projector has spectral entropy zero. Each output admits a countable spectral basis and the set of complete Hilbert bases contains the Fock basis.",
+      "quantifiers": "For each output the definition takes an infimum over all complete natural-indexed complex Hilbert bases and sums every diagonal entropy term.",
+      "scope_and_credit": "The source names von Neumann entropy. The frozen Lean definition and the cited TrureTuring result use the infimum of complete-basis diagonal entropies.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of competing outputs is permitted, and the extended order compares finite and infinite entropies. Mixed inputs are covered by concavity from the pure-input formulation.",
+      "clause": "coherent-minimum",
+      "conclusion": "The coherent output entropy is required to be less than or equal to the output entropy of every admissible comparator. This formulation demands actual attainment by a coherent input.",
+      "definitions": "The two sides use the same channel and extended output entropy. The left input is the coherent projector and the right input is the arbitrary comparator.",
+      "dependencies": "Eq. (44) makes existence of one minimizing coherent amplitude equivalent to the paper wording about coherent states. Eq. (40) and concavity identify the pure and density comparisons.",
+      "hypotheses": "The target assumes precisely the permitted transmittance, a probability vector, the beam splitter characterization, and a physical density comparator. The energy bound of Eq. (24) concerns capacity ensembles.",
+      "nonvacuity": "Legal splitters, environment distributions and comparator densities all exist. In the registered mixed environment a one-photon comparator strictly beats the entire coherent family.",
+      "quantifiers": "The order is every η, every normalized p, some α, every splitter with the prescribed action, then every density input ρ. The splitter is uniquely fixed by η.",
+      "scope_and_credit": "Van Herstraeten, Guha and Cerf proposed Conjecture 2, with numerical evidence and a known thermal case. The later TrureTuring result gives the negative answer to this same positive claim.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7bb6674bce59eb59a58ff740089e50c170c952f69725e4961ee246ae8d5a9d17",
+  "repository": "lean4human/L4H-20261209-233811-999A-VGCPhaseCovariantAttenuatorCoherentMOE",
+  "reviewer_operation": "site-review-lPw8PRXgBDDi5HDMIT-tAdDgri5Pmj7-DcxfM9zLOY4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript and Target.lean account for every part of Conjecture 2 on PDF page 12. Eq. (20) and page 11 fix the domain and channel, Eq. (40) and concavity identify the unrestricted entropy comparison, and Eq. (44) identifies all coherent amplitudes through output unitary conjugacy. The audits cover the physical hypotheses, coherent attainment, extended entropy, and the quantifier order. The proposed target retains the conjectured affirmative direction and the separately cited theorem establishes its negation.",
+  "source_digest": "e24a68855c16c0990a7a62d622d6dae6259df9ad7c50dcc29607dfd99c2283db",
+  "target_id": "proposition"
+}
