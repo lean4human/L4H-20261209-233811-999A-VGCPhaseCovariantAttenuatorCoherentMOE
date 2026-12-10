@@ -24,6 +24,30 @@
           "value": "该猜想询问相位协变性是否足以保证相干态使输出熵最小。其答案决定了论文对相位协变衰减器给出的容量上界中，能否普遍用真空输入的输出熵代入最小输出熵。"
         }
       },
+      "review": {
+        "boundary_cases": "Both transmissivity endpoints, zero probability weights, the zero coherent amplitude, arbitrary countable supports, and infinite entropy are represented in the definitions.",
+        "correspondence": {
+          "conclusion": "An amplitude has to realize an output entropy no greater than that of every competing density input for the given attenuator.",
+          "correspondence": "The physical channel is unchanged by the environment parity convention. For physical densities the spectral entropy equals the basis infimum. Displacement covariance makes the coherent amplitudes equivalent for the comparison.",
+          "definitions": "Eq. (20) and page 11 fix the partial-trace channel and Fock-diagonal environment. The target gives the corresponding countable rank-one expansion, standard coherent vector, and extended entropy on physical outputs.",
+          "hypotheses": "The transmissivity belongs to the closed unit interval and p is a normalized nonnegative sequence. The beam splitter has the prescribed completed-space action and the competitor is a positive trace-one operator.",
+          "reviewer": "site-review-lPw8PRXgBDDi5HDMIT-tAdDgri5Pmj7-DcxfM9zLOY4",
+          "scope": "This is the unrestricted one-mode output entropy question for Fock-diagonal environments. The energy condition on capacity ensembles belongs to Eq. (24).",
+          "source_statement": "ArXiv:2312.15623v2, §IV.B, PDF page 12, Conjecture 2 asserts coherent attainment of the minimum output entropy for every phase-covariant attenuator parameterized by η and p."
+        },
+        "dependencies": "The correspondence uses Eq. (20), the phase-covariant specialization on page 11, the pure-input expression in Eq. (40), Eq. (44), and the trace and spectral descriptions of positive density operators.",
+        "domains": "The domains are real η in the closed unit interval, probability sequences on nonnegative integers, complex coherent amplitudes, and all density operators on the full complex Fock space.",
+        "evidence": {
+          "audit_sha256": "8b2ea9eed99f61f64f76612bdb042bc19d2ea8fe973ee56aa769c75c44aab06d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7bb6674bce59eb59a58ff740089e50c170c952f69725e4961ee246ae8d5a9d17"
+        },
+        "nonvacuity": "The normalized vacuum projector and vacuum environment give admissible data, and the fixed upstream splitter realizes the Fock characterization for every allowed transmissivity.",
+        "preparer": "site-publication-d257cc01ba1e8f5f5ee3985eb9ebf3d992a74295",
+        "reviewer": "site-review-lPw8PRXgBDDi5HDMIT-tAdDgri5Pmj7-DcxfM9zLOY4",
+        "source_sha256": "e24a68855c16c0990a7a62d622d6dae6259df9ad7c50dcc29607dfd99c2283db",
+        "target_digest": "bb9f997b04bb49a85c045a29386b5ecec10d50faea4bc2369768691b74b19f1a"
+      },
       "source": {
         "authors": [
           "Zacharie Van Herstraeten",
@@ -36,7 +60,7 @@
         "revision": "d257cc01ba1e8f5f5ee3985eb9ebf3d992a74295",
         "sha256": "e24a68855c16c0990a7a62d622d6dae6259df9ad7c50dcc29607dfd99c2283db"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "bb9f997b04bb49a85c045a29386b5ecec10d50faea4bc2369768691b74b19f1a"
     }
   }
