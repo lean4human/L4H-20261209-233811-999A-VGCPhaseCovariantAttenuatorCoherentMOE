@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Work on the full one-mode Fock space $H=\\ell^2(\\mathbb N;\\mathbb C)$, with occupations indexed from $0$.",
+      "id": "full-fock-space",
+      "lean_fragment": "noncomputable abbrev VGCPhaseAttenuator.FockSpace := lp (fun _ : ℕ => ℂ) 2\nnoncomputable abbrev VGCPhaseAttenuator.TwoModeSpace := lp (fun _ : ℕ => VGCPhaseAttenuator.FockSpace) 2\nabbrev VGCPhaseAttenuator.Operator :=\n  VGCPhaseAttenuator.FockSpace →L[ℂ] VGCPhaseAttenuator.FockSpace\n\nnoncomputable def VGCPhaseAttenuator.fock (n : ℕ) : VGCPhaseAttenuator.FockSpace :=\n  lp.single 2 n 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every transmissivity $\\eta\\in[0,1]$ and every probability distribution $p$ on the nonnegative integers",
+      "id": "transmissivity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (η : ℝ) (_ : η ∈ Set.Icc (0 : ℝ) 1) (p : ℕ → ℝ), VGCPhaseAttenuator.IsProbability p →\n    ∃ α : ℂ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The environment is $\\sigma_p=\\sum_{n=0}^{\\infty}p_n\\lvert n\\rangle\\langle n\\rvert$, with $p_n\\ge0$ and $\\sum_{n=0}^{\\infty}p_n=1$.",
+      "id": "diagonal-environment",
+      "lean_fragment": "def VGCPhaseAttenuator.IsProbability (p : ℕ → ℝ) : Prop :=\n  (∀ n, 0 ≤ p n) ∧ HasSum p 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An input density operator is positive and has trace one.",
+      "id": "density-input",
+      "lean_fragment": "def VGCPhaseAttenuator.IsDensity (ρ : VGCPhaseAttenuator.Operator) : Prop :=\n  ρ.IsPositive ∧\n    HasSum (fun n => (inner ℂ (VGCPhaseAttenuator.fock n) (ρ (VGCPhaseAttenuator.fock n))).re) 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $U_\\eta$ is the two-mode beam splitter of transmissivity $\\eta$, the channel is\n$$\n\\mathcal M_{\\eta,p}(\\rho)=\\operatorname{Tr}_2\\bigl[U_\\eta(\\rho\\otimes\\sigma_p)U_\\eta^\\dagger\\bigr],\n$$\nwhere $\\operatorname{Tr}_2$ discards the environment output. The coherent state is",
+      "id": "beam-splitter-and-partial-trace",
+      "lean_fragment": "noncomputable def VGCPhaseAttenuator.fockExpansion\n    (t r : ℝ) (m n : ℕ) : VGCPhaseAttenuator.TwoModeSpace :=\n  ∑ i : Fin (m + 1), ∑ j : Fin (n + 1),\n    (((m.choose i : ℝ) * (n.choose j : ℝ) * t ^ (i : ℕ) * r ^ (m - i) *\n        (-r) ^ (j : ℕ) * t ^ (n - j) *\n        Real.sqrt ((i + j : ℕ).factorial : ℝ) *\n        Real.sqrt ((m - i + (n - j) : ℕ).factorial : ℝ) /\n        (Real.sqrt (m.factorial : ℝ) * Real.sqrt (n.factorial : ℝ))) : ℂ) •\n      VGCPhaseAttenuator.fockPair (i + j) (m - i + (n - j))\n\n/-- The action on every occupation pair characterizes the beam splitter on the full space. -/\ndef VGCPhaseAttenuator.IsBeamSplitter (η : ℝ)\n    (U : VGCPhaseAttenuator.TwoModeSpace ≃ₗᵢ[ℂ] VGCPhaseAttenuator.TwoModeSpace) : Prop :=\n  ∀ m n : ℕ, U (VGCPhaseAttenuator.fockPair m n) =\n    VGCPhaseAttenuator.fockExpansion (Real.sqrt η) (Real.sqrt (1 - η)) m n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\lvert\\alpha\\rangle=e^{-|\\alpha|^2/2}\\sum_{n=0}^{\\infty}\\frac{\\alpha^n}{\\sqrt{n!}}\\lvert n\\rangle.",
+      "id": "coherent-input",
+      "lean_fragment": "noncomputable def VGCPhaseAttenuator.coherentCoeff (α : ℂ) (n : ℕ) : ℂ :=\n  (Real.exp (-‖α‖ ^ 2 / 2) : ℂ) * α ^ n / (Real.sqrt (n.factorial : ℝ) : ℂ)\n\nnoncomputable def VGCPhaseAttenuator.coherent (α : ℂ) : VGCPhaseAttenuator.FockSpace := by\n  have hnorm (n : ℕ) :\n      ‖VGCPhaseAttenuator.coherentCoeff α n‖ ^ 2 =\n        Real.exp (-‖α‖ ^ 2 / 2) ^ 2 * (‖α‖ ^ 2) ^ n / (n.factorial : ℝ) := by\n    rw [VGCPhaseAttenuator.coherentCoeff, norm_div, norm_mul, norm_pow]\n    simp only [Complex.norm_real, Real.norm_eq_abs, Real.abs_exp,\n      abs_of_nonneg (Real.sqrt_nonneg _), div_pow, mul_pow,\n      Real.sq_sqrt (Nat.cast_nonneg n.factorial), pow_right_comm ‖α‖ n 2]\n  have hseries : HasSum (fun n : ℕ => (‖α‖ ^ 2) ^ n / (n.factorial : ℝ))\n      (Real.exp (‖α‖ ^ 2)) := by\n    simpa only [Real.exp_eq_exp_ℝ] using (NormedSpace.expSeries_div_hasSum_exp (‖α‖ ^ 2))\n  have hs := hseries.mul_left (Real.exp (-‖α‖ ^ 2 / 2) ^ 2)\n  have he : Real.exp (-‖α‖ ^ 2 / 2) ^ 2 * Real.exp (‖α‖ ^ 2) = 1 := by\n    rw [sq, ← Real.exp_add, ← Real.exp_add]\n    ring_nf\n    exact Real.exp_zero\n  have hsum : HasSum (fun n : ℕ => ‖VGCPhaseAttenuator.coherentCoeff α n‖ ^ 2) 1 := by\n    have hs' : HasSum (fun n : ℕ => ‖VGCPhaseAttenuator.coherentCoeff α n‖ ^ 2)\n        (Real.exp (-‖α‖ ^ 2 / 2) ^ 2 * Real.exp (‖α‖ ^ 2)) :=\n      HasSum.congr_fun hs (fun n => by rw [hnorm]; ring)\n    rwa [he] at hs'\n  exact ⟨VGCPhaseAttenuator.coherentCoeff α, memℓp_gen (by\n    simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using hsum.summable)⟩\n\nnoncomputable def VGCPhaseAttenuator.coherentOperator (α : ℂ) : VGCPhaseAttenuator.Operator :=\n  InnerProductSpace.rankOne ℂ (VGCPhaseAttenuator.coherent α) (VGCPhaseAttenuator.coherent α)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $S$ is the von Neumann entropy, with $0\\log 0=0$ and $+\\infty$ allowed.",
+      "id": "extended-output-entropy",
+      "lean_fragment": "/-- Extended output entropy as the infimum of diagonal entropies over complete bases. -/\nnoncomputable def VGCPhaseAttenuator.entropy (T : VGCPhaseAttenuator.Operator) : ℝ≥0∞ :=\n  ⨅ b : HilbertBasis ℕ ℂ VGCPhaseAttenuator.FockSpace,\n    ∑' n : ℕ, ENNReal.ofReal (Real.negMulLog ((inner ℂ (b n) (T (b n))).re))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个透射率 $\\eta\\in[0,1]$ 和每个非负整数上的概率分布 $p$，是否存在振幅为 $\\alpha\\in\\mathbb C$ 的相干态 $\\lvert\\alpha\\rangle$，使下式对每个输入密度算符 $\\rho$ 成立？\n$$\nS\\bigl(\\mathcal M_{\\eta,p}(\\lvert\\alpha\\rangle\\langle\\alpha\\rvert)\\bigr)\n\\le S\\bigl(\\mathcal M_{\\eta,p}(\\rho)\\bigr).\n$$",
+      "id": "coherent-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (η : ℝ) (_ : η ∈ Set.Icc (0 : ℝ) 1) (p : ℕ → ℝ), VGCPhaseAttenuator.IsProbability p →\n    ∃ α : ℂ,\n      ∀ (U : VGCPhaseAttenuator.TwoModeSpace ≃ₗᵢ[ℂ] VGCPhaseAttenuator.TwoModeSpace),\n        VGCPhaseAttenuator.IsBeamSplitter η U →\n        ∀ ρ : VGCPhaseAttenuator.Operator, VGCPhaseAttenuator.IsDensity ρ →\n          VGCPhaseAttenuator.entropy\n              (VGCPhaseAttenuator.output U p (VGCPhaseAttenuator.coherentOperator α)) ≤\n            VGCPhaseAttenuator.entropy (VGCPhaseAttenuator.output U p ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\mathcal M_{\\eta,p}(\\rho)=\\operatorname{Tr}_2\\bigl[U_\\eta(\\rho\\otimes\\sigma_p)U_\\eta^\\dagger\\bigr],\n$$\nwhere $\\operatorname{Tr}_2$ discards the environment output. The coherent state is",
+      "id": "output-expansion",
+      "lean_fragment": "  let v (q : ℕ × ℕ × ℕ) : VGCPhaseAttenuator.FockSpace :=\n    (Real.sqrt (p q.1) : ℂ) •\n      (U (VGCPhaseAttenuator.tensor (CFC.sqrt ρ (VGCPhaseAttenuator.fock q.2.1))\n        (VGCPhaseAttenuator.fock q.1))) q.2.2\n  exact ∑' q, InnerProductSpace.rankOne ℂ (v q) (v q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-efbd31b1fc1986d43168086db89f87f48bf83bb0",
+  "reading": {
+    "en": {
+      "contribution": "This target registers the positive Conjecture 2 on the full one-mode Fock space. It represents the partial trace using square-root columns and the extended entropy using complete countable Hilbert bases. The pinned TrureTuring declaration supplies a disproof suitable for a separate proof submission after target admission.",
+      "credit": "Zacharie Van Herstraeten, Saikat Guha and Nicolas J. Cerf stated Conjecture 2 in Section IV.B and gave numerical evidence. The general mixed-environment refutation is credited to TrureTuring at revision b253d330cf4d798996da941c53ba792e34f46e40.",
+      "motivation": "Van Herstraeten, Guha and Cerf used minimum output entropy in an upper bound for the single-use classical capacity. Displacement covariance gives all coherent inputs the vacuum output entropy. Conjecture 2 asks whether this value is the minimum for every phase-covariant attenuator.",
+      "statement": "For every transmissivity $\\eta\\in[0,1]$ and every probability distribution $p$ on the nonnegative integers, does there exist a coherent state $\\lvert\\alpha\\rangle$ with $\\alpha\\in\\mathbb C$ such that, for every input density operator $\\rho$,\n$$\nS\\bigl(\\mathcal M_{\\eta,p}(\\lvert\\alpha\\rangle\\langle\\alpha\\rvert)\\bigr)\n\\le S\\bigl(\\mathcal M_{\\eta,p}(\\rho)\\bigr)?\n$$",
+      "title": "Van Herstraeten–Guha–Cerf Conjecture 2 on coherent inputs for phase-covariant attenuators"
+    },
+    "zh": {
+      "contribution": "此次登记在完整单模 Fock 空间上固定猜想 2 的肯定命题。Lean 通过正平方根的列展开计算偏迹，并使用完备可数 Hilbert 基的对角熵下确界表示扩展熵。固定的上游否证可在目标准入后单独提交。",
+      "credit": "Zacharie Van Herstraeten、Saikat Guha 与 Nicolas J. Cerf 在论文第 IV.B 节提出猜想 2 并给出数值证据。混合环境下的完整否证归于 TrureTuring 固定提交 b253d330cf4d798996da941c53ba792e34f46e40。",
+      "motivation": "论文的单次使用经典容量上界涉及最小输出熵。由位移协变性，所有相干输入的输出熵等于真空输入的输出熵。猜想 2 询问该值是否对每个相位协变衰减信道都达到最小值。",
+      "statement": "对每个透射率 $\\eta\\in[0,1]$ 和每个非负整数上的概率分布 $p$，是否存在振幅为 $\\alpha\\in\\mathbb C$ 的相干态 $\\lvert\\alpha\\rangle$，使下式对每个输入密度算符 $\\rho$ 成立？\n$$\nS\\bigl(\\mathcal M_{\\eta,p}(\\lvert\\alpha\\rangle\\langle\\alpha\\rvert)\\bigr)\n\\le S\\bigl(\\mathcal M_{\\eta,p}(\\rho)\\bigr).\n$$",
+      "title": "Van Herstraeten–Guha–Cerf 猜想 2：相位协变衰减器的相干态最优性"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-233811-999A-VGCPhaseCovariantAttenuatorCoherentMOE",
+  "review_scope": {
+    "boundary_cases": "At transmissivity zero the output is the environment and independent of input. At one the system is transmitted unchanged and a pure coherent input has zero entropy. Zero probability masses and infinite entropy are allowed by the same definitions.",
+    "correspondence": {
+      "conclusion": "A coherent amplitude may depend on the transmissivity and environment and is chosen before the arbitrary density input. The coherent output entropy is required to be less than or equal to the other output entropy.",
+      "correspondence": "The beam-splitter action on every Fock pair determines a single continuous linear isometry equivalence, so the guarded universal binder encodes the specified beam splitter. Equation (44) equates all coherent output entropies. Entropy concavity with the countable spectral decomposition of a density operator extends the pure-input lower bound in Equation (40) to all density inputs.",
+      "definitions": "Equation (20) and Section IV.B define the beam-splitter coupling, the partial trace over output mode two, and the mixture with probabilities on the Fock occupations. Section IV.A Equation (44) gives input displacement covariance.",
+      "hypotheses": "Real transmissivity belongs to the closed unit interval. The environment is any normalized nonnegative occupation distribution and the input may be any positive trace-one operator on the full one-mode Fock space.",
+      "reviewer": "site-review-g6ve9_2GbaDan5KVEKFDmUOl2x_2OnBIYdrKnNa2Y-k",
+      "scope": "The target is the full Conjecture 2 including point-mass and infinite-support environments. Equation (24) constrains capacity ensembles. Conjectures 1 and 3, amplifier extensions, capacity additivity, and identifying an exact optimizer are tracked separately.",
+      "source_statement": "Conjecture 2 in arXiv:2312.15623v2, Section IV.B, PDF page 12, says coherent states achieve minimum output entropy for every transmissivity and every Fock-diagonal environment."
+    },
+    "dependencies": "Target.lean imports Mathlib. It defines lp occupation spaces, continuous linear isometry equivalences, the CFC positive square root, and the complete-basis entropy internally. The proposed solution separately imports the fixed TrureTuring refutation module.",
+    "domains": "The single mode is complex square-summable sequences indexed by natural occupations from zero. The two-mode space is its square-summable sum over the environment index. Operators are bounded and complex linear, and output entropy takes extended nonnegative real values.",
+    "nonvacuity": "For every admissible transmissivity the pinned beamSplitter satisfies the full Fock-basis action. Dirac environments and the vacuum rank-one density satisfy the hypotheses. The later strict mixed-environment counterexample confirms the inequality poses a substantive comparison.",
+    "preparer": "site-publication-efbd31b1fc1986d43168086db89f87f48bf83bb0",
+    "reviewer": "site-review-g6ve9_2GbaDan5KVEKFDmUOl2x_2OnBIYdrKnNa2Y-k",
+    "source_sha256": "7ce0fb9f98153a35b41591b9a8dd57b38b3fd6882087f6e1f326a785d110d25e",
+    "target_digest": "ec9c2579248c28df54e6161b502a12bc172774c2d5395b8a9e5e72e5fc1ab203"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zacharie Van Herstraeten",
+      "Saikat Guha",
+      "Nicolas J. Cerf"
+    ],
+    "locator": "Section IV.B, Conjecture 2, PDF p. 12. See p. 11 for the Fock-diagonal environment and the mixture of Fock attenuators.",
+    "path": "README.md",
+    "prior_credit": "Zacharie Van Herstraeten, Saikat Guha and Nicolas J. Cerf proposed Conjecture 2 and supported it with numerical minimization. TrureTuring later formalized a refutation using a balanced attenuator with a mixture of the one- and five-photon environment states. The one-photon input has lower output entropy than every coherent input.",
+    "revision": "efbd31b1fc1986d43168086db89f87f48bf83bb0",
+    "sha256": "7ce0fb9f98153a35b41591b9a8dd57b38b3fd6882087f6e1f326a785d110d25e"
+  },
+  "source_digest": "7ce0fb9f98153a35b41591b9a8dd57b38b3fd6882087f6e1f326a785d110d25e",
+  "sources": {
+    "README.md": {
+      "sha256": "7ce0fb9f98153a35b41591b9a8dd57b38b3fd6882087f6e1f326a785d110d25e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators InnerProductSpace ENNReal NNReal ComplexOrder\n\nnoncomputable abbrev VGCPhaseAttenuator.FockSpace := lp (fun _ : ℕ => ℂ) 2\nnoncomputable abbrev VGCPhaseAttenuator.TwoModeSpace := lp (fun _ : ℕ => VGCPhaseAttenuator.FockSpace) 2\nabbrev VGCPhaseAttenuator.Operator :=\n  VGCPhaseAttenuator.FockSpace →L[ℂ] VGCPhaseAttenuator.FockSpace\n\nnoncomputable def VGCPhaseAttenuator.fock (n : ℕ) : VGCPhaseAttenuator.FockSpace :=\n  lp.single 2 n 1\n\n/-- The outer coordinate of the two-mode space is the environment mode. -/\nnoncomputable def VGCPhaseAttenuator.tensor\n    (v w : VGCPhaseAttenuator.FockSpace) : VGCPhaseAttenuator.TwoModeSpace := by\n  exact ⟨fun n => w n • v, by\n    apply memℓp_gen\n    simp only [ENNReal.toReal_ofNat, Real.rpow_two]\n    have hs := lp.hasSum_norm (p := (2 : ℝ≥0∞)) (by norm_num) w\n    simp only [ENNReal.toReal_ofNat, Real.rpow_two] at hs\n    exact (hs.summable.mul_right (‖v‖ ^ 2)).congr (fun n => by rw [norm_smul, mul_pow])⟩\n\nnoncomputable def VGCPhaseAttenuator.fockPair (m n : ℕ) : VGCPhaseAttenuator.TwoModeSpace :=\n  VGCPhaseAttenuator.tensor (VGCPhaseAttenuator.fock m) (VGCPhaseAttenuator.fock n)\n\nnoncomputable def VGCPhaseAttenuator.fockExpansion\n    (t r : ℝ) (m n : ℕ) : VGCPhaseAttenuator.TwoModeSpace :=\n  ∑ i : Fin (m + 1), ∑ j : Fin (n + 1),\n    (((m.choose i : ℝ) * (n.choose j : ℝ) * t ^ (i : ℕ) * r ^ (m - i) *\n        (-r) ^ (j : ℕ) * t ^ (n - j) *\n        Real.sqrt ((i + j : ℕ).factorial : ℝ) *\n        Real.sqrt ((m - i + (n - j) : ℕ).factorial : ℝ) /\n        (Real.sqrt (m.factorial : ℝ) * Real.sqrt (n.factorial : ℝ))) : ℂ) •\n      VGCPhaseAttenuator.fockPair (i + j) (m - i + (n - j))\n\n/-- The action on every occupation pair characterizes the beam splitter on the full space. -/\ndef VGCPhaseAttenuator.IsBeamSplitter (η : ℝ)\n    (U : VGCPhaseAttenuator.TwoModeSpace ≃ₗᵢ[ℂ] VGCPhaseAttenuator.TwoModeSpace) : Prop :=\n  ∀ m n : ℕ, U (VGCPhaseAttenuator.fockPair m n) =\n    VGCPhaseAttenuator.fockExpansion (Real.sqrt η) (Real.sqrt (1 - η)) m n\n\ndef VGCPhaseAttenuator.IsProbability (p : ℕ → ℝ) : Prop :=\n  (∀ n, 0 ≤ p n) ∧ HasSum p 1\n\ndef VGCPhaseAttenuator.IsDensity (ρ : VGCPhaseAttenuator.Operator) : Prop :=\n  ρ.IsPositive ∧\n    HasSum (fun n => (inner ℂ (VGCPhaseAttenuator.fock n) (ρ (VGCPhaseAttenuator.fock n))).re) 1\n\nnoncomputable def VGCPhaseAttenuator.coherentCoeff (α : ℂ) (n : ℕ) : ℂ :=\n  (Real.exp (-‖α‖ ^ 2 / 2) : ℂ) * α ^ n / (Real.sqrt (n.factorial : ℝ) : ℂ)\n\nnoncomputable def VGCPhaseAttenuator.coherent (α : ℂ) : VGCPhaseAttenuator.FockSpace := by\n  have hnorm (n : ℕ) :\n      ‖VGCPhaseAttenuator.coherentCoeff α n‖ ^ 2 =\n        Real.exp (-‖α‖ ^ 2 / 2) ^ 2 * (‖α‖ ^ 2) ^ n / (n.factorial : ℝ) := by\n    rw [VGCPhaseAttenuator.coherentCoeff, norm_div, norm_mul, norm_pow]\n    simp only [Complex.norm_real, Real.norm_eq_abs, Real.abs_exp,\n      abs_of_nonneg (Real.sqrt_nonneg _), div_pow, mul_pow,\n      Real.sq_sqrt (Nat.cast_nonneg n.factorial), pow_right_comm ‖α‖ n 2]\n  have hseries : HasSum (fun n : ℕ => (‖α‖ ^ 2) ^ n / (n.factorial : ℝ))\n      (Real.exp (‖α‖ ^ 2)) := by\n    simpa only [Real.exp_eq_exp_ℝ] using (NormedSpace.expSeries_div_hasSum_exp (‖α‖ ^ 2))\n  have hs := hseries.mul_left (Real.exp (-‖α‖ ^ 2 / 2) ^ 2)\n  have he : Real.exp (-‖α‖ ^ 2 / 2) ^ 2 * Real.exp (‖α‖ ^ 2) = 1 := by\n    rw [sq, ← Real.exp_add, ← Real.exp_add]\n    ring_nf\n    exact Real.exp_zero\n  have hsum : HasSum (fun n : ℕ => ‖VGCPhaseAttenuator.coherentCoeff α n‖ ^ 2) 1 := by\n    have hs' : HasSum (fun n : ℕ => ‖VGCPhaseAttenuator.coherentCoeff α n‖ ^ 2)\n        (Real.exp (-‖α‖ ^ 2 / 2) ^ 2 * Real.exp (‖α‖ ^ 2)) :=\n      HasSum.congr_fun hs (fun n => by rw [hnorm]; ring)\n    rwa [he] at hs'\n  exact ⟨VGCPhaseAttenuator.coherentCoeff α, memℓp_gen (by\n    simpa only [ENNReal.toReal_ofNat, Real.rpow_two] using hsum.summable)⟩\n\nnoncomputable def VGCPhaseAttenuator.coherentOperator (α : ℂ) : VGCPhaseAttenuator.Operator :=\n  InnerProductSpace.rankOne ℂ (VGCPhaseAttenuator.coherent α) (VGCPhaseAttenuator.coherent α)\n\n/-- The partial-trace output, expanded using the columns of the positive square root of the input. -/\nnoncomputable def VGCPhaseAttenuator.output\n    (U : VGCPhaseAttenuator.TwoModeSpace ≃ₗᵢ[ℂ] VGCPhaseAttenuator.TwoModeSpace)\n    (p : ℕ → ℝ) (ρ : VGCPhaseAttenuator.Operator) : VGCPhaseAttenuator.Operator := by\n  letI : Nontrivial (lp (fun _ : ℕ => ℂ) 2) := ⟨⟨lp.single 2 0 1, 0, by\n    intro h\n    have hc := congrArg (fun v : lp (fun _ : ℕ => ℂ) 2 => v 0) h\n    simpa [lp.single_apply] using hc⟩⟩\n  letI : IsometricContinuousFunctionalCalculus ℝ\n      ((lp (fun _ : ℕ => ℂ) 2) →L[ℂ] (lp (fun _ : ℕ => ℂ) 2)) IsSelfAdjoint :=\n    IsSelfAdjoint.instIsometricContinuousFunctionalCalculus\n  -- Use the restriction of the complex scalar action required by the real CFC.\n  letI : Module ℝ VGCPhaseAttenuator.Operator :=\n    Module.complexToReal VGCPhaseAttenuator.Operator\n  letI := IsScalarTower.complexToReal\n    (M := VGCPhaseAttenuator.Operator) (E := VGCPhaseAttenuator.Operator)\n  letI := SMulCommClass.complexToReal\n    (M := VGCPhaseAttenuator.Operator) (E := VGCPhaseAttenuator.Operator)\n  letI : NonUnitalIsometricContinuousFunctionalCalculus ℝ\n      ((lp (fun _ : ℕ => ℂ) 2) →L[ℂ] (lp (fun _ : ℕ => ℂ) 2)) IsSelfAdjoint :=\n    IsSelfAdjoint.instNonUnitalIsometricContinuousFunctionalCalculus\n  let v (q : ℕ × ℕ × ℕ) : VGCPhaseAttenuator.FockSpace :=\n    (Real.sqrt (p q.1) : ℂ) •\n      (U (VGCPhaseAttenuator.tensor (CFC.sqrt ρ (VGCPhaseAttenuator.fock q.2.1))\n        (VGCPhaseAttenuator.fock q.1))) q.2.2\n  exact ∑' q, InnerProductSpace.rankOne ℂ (v q) (v q)\n\n/-- Extended output entropy as the infimum of diagonal entropies over complete bases. -/\nnoncomputable def VGCPhaseAttenuator.entropy (T : VGCPhaseAttenuator.Operator) : ℝ≥0∞ :=\n  ⨅ b : HilbertBasis ℕ ℂ VGCPhaseAttenuator.FockSpace,\n    ∑' n : ℕ, ENNReal.ofReal (Real.negMulLog ((inner ℂ (b n) (T (b n))).re))\n\n/-- Van Herstraeten, Guha and Cerf, Conjecture 2, arXiv:2312.15623v2, Section IV.B. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (η : ℝ) (_ : η ∈ Set.Icc (0 : ℝ) 1) (p : ℕ → ℝ), VGCPhaseAttenuator.IsProbability p →\n    ∃ α : ℂ,\n      ∀ (U : VGCPhaseAttenuator.TwoModeSpace ≃ₗᵢ[ℂ] VGCPhaseAttenuator.TwoModeSpace),\n        VGCPhaseAttenuator.IsBeamSplitter η U →\n        ∀ ρ : VGCPhaseAttenuator.Operator, VGCPhaseAttenuator.IsDensity ρ →\n          VGCPhaseAttenuator.entropy\n              (VGCPhaseAttenuator.output U p (VGCPhaseAttenuator.coherentOperator α)) ≤\n            VGCPhaseAttenuator.entropy (VGCPhaseAttenuator.output U p ρ)\n",
+    "state": "preparing",
+    "target_digest": "ec9c2579248c28df54e6161b502a12bc172774c2d5395b8a9e5e72e5fc1ab203"
+  },
+  "target_id": "proposition"
+}
