@@ -33,11 +33,11 @@
         "locator": "Section IV.B, Conjecture 2, PDF p. 12. See p. 11 for the Fock-diagonal environment and the mixture of Fock attenuators.",
         "path": "README.md",
         "prior_credit": "Zacharie Van Herstraeten, Saikat Guha and Nicolas J. Cerf proposed Conjecture 2 and supported it with numerical minimization. TrureTuring later formalized a refutation using a balanced attenuator with a mixture of the one- and five-photon environment states. The one-photon input has lower output entropy than every coherent input.",
-        "revision": "d257cc01ba1e8f5f5ee3985eb9ebf3d992a74295",
-        "sha256": "e24a68855c16c0990a7a62d622d6dae6259df9ad7c50dcc29607dfd99c2283db"
+        "revision": "efbd31b1fc1986d43168086db89f87f48bf83bb0",
+        "sha256": "7ce0fb9f98153a35b41591b9a8dd57b38b3fd6882087f6e1f326a785d110d25e"
       },
       "state": "preparing",
-      "target_digest": "bb9f997b04bb49a85c045a29386b5ecec10d50faea4bc2369768691b74b19f1a"
+      "target_digest": "ec9c2579248c28df54e6161b502a12bc172774c2d5395b8a9e5e72e5fc1ab203"
     }
   }
 }
