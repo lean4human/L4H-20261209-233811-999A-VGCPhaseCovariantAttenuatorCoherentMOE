@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Index zero is the vacuum and the space also includes sequences with infinitely many nonzero terms.",
+      "clause": "full-fock-space",
+      "conclusion": "The space contains the coherent rank-one inputs and every admissible comparison operator on the same mode.",
+      "definitions": "The Lean lp family has scalar field complex and exponent two. The vector fock n is the single nonzero coordinate at n.",
+      "dependencies": "Mathlib lp and lp.single implement the Hilbert space and its occupation vectors, and continuous linear maps supply the operator type.",
+      "hypotheses": "No photon-number cutoff or bound on a photon-number moment enters the Fock space or the density-input domain.",
+      "nonvacuity": "The vacuum vector is the unit coordinate at zero and the full basis contains arbitrarily high occupations.",
+      "quantifiers": "The occupation index n ranges over all naturals and modal vectors are arbitrary square-summable sequences.",
+      "scope_and_credit": "The full bosonic mode is the setting of Van Herstraeten, Guha and Cerf in Sections III and IV and the pinned refutation uses the same completed space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and one are included by the closed interval and the endpoint channels are meaningful.",
+      "clause": "transmissivity",
+      "conclusion": "The comparison uses a common transmissivity for its two inputs through the same beam splitter.",
+      "definitions": "Set.Icc (0 : ℝ) 1 is the closed real unit interval and eta is a transmissivity rather than an amplitude coefficient.",
+      "dependencies": "The proof-facing interval uses Mathlib Set.Icc and the beam splitter uses the square roots of eta and one minus eta.",
+      "hypotheses": "The single transmissivity hypothesis is membership in the unit interval as stated next to Equation (20).",
+      "nonvacuity": "The closed unit interval includes balance at one half, the value used by the pinned counterexample.",
+      "quantifiers": "Every real eta in the closed interval is quantified before the distribution and before the coherent amplitude.",
+      "scope_and_credit": "The real unit-interval assertion belongs to the attenuator model of Equation (20) and to Conjecture 2 in Section IV.B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero entries are allowed and include point masses. Infinite-support sequences are allowed whenever their nonnegative sum is one.",
+      "clause": "diagonal-environment",
+      "conclusion": "All probabilities enter the same channel on both inputs via the environment components of the rank-one sum.",
+      "definitions": "IsProbability is entrywise nonnegativity together with HasSum p 1. The output weights implement the diagonal environment state.",
+      "dependencies": "Mathlib HasSum specifies countable normalization and the square root of the weight contributes p_n in the corresponding rank-one term.",
+      "hypotheses": "Normalization requires an actual convergent sum with total one and the target imposes no support or energy bound.",
+      "nonvacuity": "The vacuum point mass and the normalized mixture of occupations one and five are admissible distributions.",
+      "quantifiers": "The target quantifies over every real sequence on natural occupations and requires entrywise nonnegativity.",
+      "scope_and_credit": "The diagonal environment is the convex mixture in Section IV.B, PDF page 11. Its pure point-mass restriction is Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure rank-one projections and mixed density operators with infinite support fall under the same positive trace-one condition.",
+      "clause": "density-input",
+      "conclusion": "The entropy of the output from every such density is on the right of the inequality. Concavity extends pure-input lower bounds to these densities.",
+      "definitions": "IsDensity requires positivity and has sum one for the real Fock diagonal, which for a positive operator is the trace-one condition.",
+      "dependencies": "The real part of the complex inner product represents the positive diagonal and HasSum supplies its finite normalized trace.",
+      "hypotheses": "Positivity and trace normalization are the only density hypotheses. A finite occupation support or a moment bound is unnecessary.",
+      "nonvacuity": "The vacuum rank-one projection and the one-photon rank-one projection both meet positivity and trace normalization.",
+      "quantifiers": "After the coherent amplitude and the beam splitter, every admissible bounded operator on the system mode may be chosen as rho.",
+      "scope_and_credit": "Equation (40) writes the minimum over pure inputs and Equation (20) defines the channel on density states. Equation (24) constrains a separate ensemble optimization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the modes are swapped up to phases and at one the system is transmitted identically. Environment phase rotation leaves the diagonal mixture invariant.",
+      "clause": "beam-splitter-and-partial-trace",
+      "conclusion": "Target lines 79 through 104 take CFC square-root columns, apply U, and sum weighted rank-one operators after taking each discarded-mode component. This realizes the mode-two partial trace.",
+      "definitions": "The two-mode tensor uses the outer environment coordinate. The finite Fock expansion uses square-root transmissivity and reflectivity with fixed rotation signs.",
+      "dependencies": "Mathlib linear isometry equivalences and continuous functional calculus are used. The restricted real scalar action supplies the square-root instances and the columns yield a summable rank-one expansion.",
+      "hypotheses": "U is a complex linear isometry equivalence and must satisfy IsBeamSplitter. The environment is diagonal and rho is a positive trace-one operator.",
+      "nonvacuity": "The pinned beamSplitter on the full space realizes the prescribed action on all occupation pairs throughout the closed interval.",
+      "quantifiers": "For each eta the universally quantified U must have its prescribed action on every pair of natural occupations. That action has a unique continuous extension.",
+      "scope_and_credit": "Equation (20) defines the channel and Section IV.B specifies the diagonal mixture. The sign convention of Figure 2 is related by environment parity on input and output, which leaves the reduced system channel unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero amplitude the coherent vector is the vacuum and every complex amplitude keeps the same normalized series definition.",
+      "clause": "coherent-input",
+      "conclusion": "The normalized coherent rank-one operator is fed to the same channel as the arbitrary density operator in the comparison.",
+      "definitions": "The coherentCoeff series has Gaussian normalization, coefficient alpha to the occupation power, and square-root factorial denominator. coherentOperator forms its rank-one projection.",
+      "dependencies": "The formal definitions use the norm-square exponential series, CFC for the downstream channel, and Mathlib InnerProductSpace.rankOne for the coherent density.",
+      "hypotheses": "All complex amplitudes are admitted and the exponential series supplies norm one on the full Hilbert space.",
+      "nonvacuity": "The vacuum is an available coherent state. By Equation (44) all amplitudes give unitarily conjugate outputs and hence the vacuum output entropy.",
+      "quantifiers": "There is a complex amplitude for each eta and p, with the single chosen amplitude serving all density comparisons for their channel.",
+      "scope_and_credit": "Coherent states are the paper’s proposed optimizers in Conjecture 2. The later TrureTuring refutation excludes every coherent amplitude for its fixed channel.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.negMulLog vanishes at zero. The ENNReal countable sum can be infinite and can also be zero, as for a rank-one density.",
+      "clause": "extended-output-entropy",
+      "conclusion": "The target compares these same extended entropies of both outputs. The mathematical spectral correspondence follows from the spectral theorem and countable Jensen.",
+      "definitions": "For a density operator Parseval makes any basis diagonal a doubly stochastic average of its eigenvalues. Jensen for negative x log x bounds the diagonal entropy below by spectral entropy, and an eigenbasis attains it.",
+      "dependencies": "HilbertBasis, Real.negMulLog and ENNReal.ofReal implement the extended entropy. The general spectral correspondence is the source audit argument.",
+      "hypotheses": "Valid channel outputs are positive and trace one, so diagonal entries lie in the unit interval and negative x log x is nonnegative.",
+      "nonvacuity": "A separable trace-one positive operator has an orthonormal eigenbasis including its kernel, so the complete-basis infimum has a spectral witness.",
+      "quantifiers": "The entropy ranges over all complete countable Hilbert bases and sums the diagonal entropy contributions across every basis index.",
+      "scope_and_credit": "The source identifies S as von Neumann entropy in Section III and uses it for S_min in Equation (40). The upstream formal target uses the complete-basis definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Tied minimizers are permitted, endpoints are included, and extended-real order keeps the inequality defined even when an entropy is infinite.",
+      "clause": "coherent-minimum",
+      "conclusion": "The positive proposition uses a non-strict less-than-or-equal inequality. Displacement covariance makes existential coherent optimality equivalent to optimality for every coherent amplitude.",
+      "definitions": "Both sides use the same attenuator parameters and extended von Neumann entropy, with a coherent rank-one density on the left.",
+      "dependencies": "The proposition depends on the channel output and entropy definitions in the frozen target. Its later refutation cites the upstream result after specializing the beam-splitter binder.",
+      "hypotheses": "Transmissivity lies in the closed unit interval and the distribution, beam splitter, and density meet their respective predicates.",
+      "nonvacuity": "The channel, density, and coherent domains are inhabited, and the pinned mixed-environment example contradicts the conclusion by a strict inequality for each amplitude.",
+      "quantifiers": "Every eta and p precede existence of a complex alpha, which precedes the guarded universally quantified beam splitter and arbitrary density input.",
+      "scope_and_credit": "Conjecture 2 in arXiv:2312.15623v2 is credited to Van Herstraeten, Guha and Cerf. The mixed-environment counterexample is the separate TrureTuring result and does not determine a global optimizer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero probability gives a zero vector and the summation allows infinite support in both the environment distribution and the system square-root columns.",
+      "clause": "output-expansion",
+      "conclusion": "The sum is the reduced system density. The sum of squared norms of its rank-one vectors is one by Parseval and the two input normalizations.",
+      "definitions": "Each vector uses sqrt(p_n) times the sampled output of U on the tensor of sqrt(rho) applied to the system basis vector and the environment Fock vector.",
+      "dependencies": "CFC.sqrt provides the positive operator square root. The real scalar instance repair supplies type information and preserves the same weighted partial-trace formula.",
+      "hypotheses": "A nonnegative probability distribution, a unitary beam splitter, and a positive trace-one system input justify the square-root expansion and the summable output.",
+      "nonvacuity": "A vacuum environment and a vacuum system state produce a trace-one output by the same expression, including at the two endpoint transmissivities.",
+      "quantifiers": "The triple index ranges over all environment input occupations, all system square-root columns, and all discarded output occupations.",
+      "scope_and_credit": "The partial trace is the source channel in Equation (20) and the mixture in Section IV.B. The square-root column expansion is the formal representation of that channel.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ecfb541eea78ab32299403dd7345bbc0d65d5e914314e4457bbb43db4f1def12",
+  "repository": "lean4human/L4H-20261209-233811-999A-VGCPhaseCovariantAttenuatorCoherentMOE",
+  "reviewer_operation": "site-review-g6ve9_2GbaDan5KVEKFDmUOl2x_2OnBIYdrKnNa2Y-k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses quote the frozen English definitions and the full Chinese question and anchor the corresponding Lean substrings. Together they cover the closed transmissivity interval, all normalized occupation distributions, the completed Fock space, the beam splitter and system partial trace, coherent states, all positive trace-one comparison inputs, and the same extended entropy in the required direction. The source formulates its pure-input minimum in Equation (40), which extends to density inputs by concavity and spectral decomposition. Equation (44) gives entropy equality for all coherent amplitudes. Conjecture 2 is kept as the positive proposition and the later refutation belongs to a separate proof submission.",
+  "source_digest": "7ce0fb9f98153a35b41591b9a8dd57b38b3fd6882087f6e1f326a785d110d25e",
+  "target_id": "proposition"
+}

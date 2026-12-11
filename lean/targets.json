@@ -24,6 +24,30 @@
           "value": "该猜想询问相位协变性是否足以保证相干态使输出熵最小。其答案决定了论文对相位协变衰减器给出的容量上界中，能否普遍用真空输入的输出熵代入最小输出熵。"
         }
       },
+      "review": {
+        "boundary_cases": "At transmissivity zero the output is the environment and independent of input. At one the system is transmitted unchanged and a pure coherent input has zero entropy. Zero probability masses and infinite entropy are allowed by the same definitions.",
+        "correspondence": {
+          "conclusion": "A coherent amplitude may depend on the transmissivity and environment and is chosen before the arbitrary density input. The coherent output entropy is required to be less than or equal to the other output entropy.",
+          "correspondence": "The beam-splitter action on every Fock pair determines a single continuous linear isometry equivalence, so the guarded universal binder encodes the specified beam splitter. Equation (44) equates all coherent output entropies. Entropy concavity with the countable spectral decomposition of a density operator extends the pure-input lower bound in Equation (40) to all density inputs.",
+          "definitions": "Equation (20) and Section IV.B define the beam-splitter coupling, the partial trace over output mode two, and the mixture with probabilities on the Fock occupations. Section IV.A Equation (44) gives input displacement covariance.",
+          "hypotheses": "Real transmissivity belongs to the closed unit interval. The environment is any normalized nonnegative occupation distribution and the input may be any positive trace-one operator on the full one-mode Fock space.",
+          "reviewer": "site-review-g6ve9_2GbaDan5KVEKFDmUOl2x_2OnBIYdrKnNa2Y-k",
+          "scope": "The target is the full Conjecture 2 including point-mass and infinite-support environments. Equation (24) constrains capacity ensembles. Conjectures 1 and 3, amplifier extensions, capacity additivity, and identifying an exact optimizer are tracked separately.",
+          "source_statement": "Conjecture 2 in arXiv:2312.15623v2, Section IV.B, PDF page 12, says coherent states achieve minimum output entropy for every transmissivity and every Fock-diagonal environment."
+        },
+        "dependencies": "Target.lean imports Mathlib. It defines lp occupation spaces, continuous linear isometry equivalences, the CFC positive square root, and the complete-basis entropy internally. The proposed solution separately imports the fixed TrureTuring refutation module.",
+        "domains": "The single mode is complex square-summable sequences indexed by natural occupations from zero. The two-mode space is its square-summable sum over the environment index. Operators are bounded and complex linear, and output entropy takes extended nonnegative real values.",
+        "evidence": {
+          "audit_sha256": "88c0d71b64866fa8aaa7c41c38e4e4d6bcdcacdf496015a110b7d176777a7fa5",
+          "owner_pull_request": 2,
+          "proposal_sha256": "ecfb541eea78ab32299403dd7345bbc0d65d5e914314e4457bbb43db4f1def12"
+        },
+        "nonvacuity": "For every admissible transmissivity the pinned beamSplitter satisfies the full Fock-basis action. Dirac environments and the vacuum rank-one density satisfy the hypotheses. The later strict mixed-environment counterexample confirms the inequality poses a substantive comparison.",
+        "preparer": "site-publication-efbd31b1fc1986d43168086db89f87f48bf83bb0",
+        "reviewer": "site-review-g6ve9_2GbaDan5KVEKFDmUOl2x_2OnBIYdrKnNa2Y-k",
+        "source_sha256": "7ce0fb9f98153a35b41591b9a8dd57b38b3fd6882087f6e1f326a785d110d25e",
+        "target_digest": "ec9c2579248c28df54e6161b502a12bc172774c2d5395b8a9e5e72e5fc1ab203"
+      },
       "source": {
         "authors": [
           "Zacharie Van Herstraeten",
@@ -36,7 +60,7 @@
         "revision": "efbd31b1fc1986d43168086db89f87f48bf83bb0",
         "sha256": "7ce0fb9f98153a35b41591b9a8dd57b38b3fd6882087f6e1f326a785d110d25e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ec9c2579248c28df54e6161b502a12bc172774c2d5395b8a9e5e72e5fc1ab203"
     }
   }
