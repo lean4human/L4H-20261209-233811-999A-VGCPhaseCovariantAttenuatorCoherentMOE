@@ -49,7 +49,15 @@ private theorem output_eq (η : ℝ) (hη : η ∈ Set.Icc (0 : ℝ) 1)
       apply tsum_congr
       intro q
       unfold Attenuator.outputVector
-      rw [tensor_eq] <;> rfl
+      let rankOneTerm (x : VGCPhaseAttenuator.TwoModeSpace) : VGCPhaseAttenuator.Operator :=
+        let v : VGCPhaseAttenuator.FockSpace :=
+          (Real.sqrt (p.weight q.1) : ℂ) • ((BeamSplitter.beamSplitter η hη) x) q.2.2
+        InnerProductSpace.rankOne ℂ v v
+      have hterm (v w : VGCPhaseAttenuator.FockSpace) :
+          rankOneTerm (VGCPhaseAttenuator.tensor v w) =
+            rankOneTerm (BeamSplitter.tensor v w) :=
+        congrArg rankOneTerm (tensor_eq v w)
+      exact hterm _ _
     _ = _ := rfl
 
 private theorem entropy_eq (T : VGCPhaseAttenuator.Operator) :
